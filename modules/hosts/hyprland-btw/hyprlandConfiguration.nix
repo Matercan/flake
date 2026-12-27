@@ -43,7 +43,7 @@
           grim
           slurp
           heroic
-          kdePackages.qtstyleplugin-kvantum
+          kdePackages.qt6ct
         ]
         ++ (with self'.packages; [
           nh
@@ -53,6 +53,7 @@
           nvim
           nvim-config
           kitty
+
         ]);
 
       fonts.packages = with pkgs; [
@@ -63,6 +64,7 @@
         self'.packages.script12
         self'.packages.fairfax
         self'.packages.w95fa
+        self'.packages.win98-qt
       ];
 
       xdg.portal = {
@@ -85,10 +87,11 @@
       hjem.users.lili = {
         enable = true;
         environment.sessionVariables = {
-          QT_STYLE_OVERRIDE = "kvantum";
+          GTK_THEME = self'.packages.win98-gtk;
+          GTK_ICON_THEME = self'.packages.win98-icons;
+          QT_QPA_PLATFORMTHEME = "qt6ct";
         };
 
-        xdg.config.files."kvantum".source = ../../../assets/kvantum;
         xdg.config.files."hypr".source = ../../../assets/hypr;
         xdg.config.files."fontconfig/config.d".text = ''
           <?xml version="1.0"?>
