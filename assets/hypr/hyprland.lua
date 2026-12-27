@@ -7,6 +7,7 @@ require('look')
 hl.on("hyprland.start", function ()
   hl.exec_cmd('kitty')
   hl.exec_cmd("fcitx5")
+  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
   hl.exec_cmd("vicinae server")
 end)
 
@@ -96,14 +97,6 @@ hl.window_rule({
     no_focus = true,
 })
 
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
-
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
@@ -112,3 +105,5 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+

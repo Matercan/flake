@@ -21,7 +21,7 @@ url = "gh:Lassulus/wrappers"
 url = "gh:NixOS/nixpkgs/nixos-unstable"
 
 [inputs.quickshell]
-url = "git+https://git.outfoxxed.me/outfoxxed/quickshell"
+url = "github:quickshell-mirror/quickshell"
 
 [inputs.hyprland]
 url = "gh:hyprwm/Hyprland"

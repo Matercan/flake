@@ -43,6 +43,7 @@
   boot.loader.efi.efiSysMountPoint = "/boot";
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
+  hardware.opentabletdriver.enable = true;
 
   swapDevices = [
     { device = "/dev/disk/by-uuid/652c383c-85c8-4378-8ead-b7a3bde23e04"; }

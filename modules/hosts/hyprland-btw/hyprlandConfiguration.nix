@@ -26,6 +26,8 @@
         pulse.enable = true;
       };
 
+      services.ratbagd.enable = true;
+
       programs.xwayland.enable = true;
 
       environment.systemPackages =
@@ -33,14 +35,18 @@
         [
           inputs'.zen-browser.packages.default
           inputs'.hyprland.packages.default
-          proton-vpn
+          piper
+          proton-vpn-cli
           prismlauncher
           vicinae
           wl-clipboard
           grim
           slurp
+          heroic
+          kdePackages.qtstyleplugin-kvantum
         ]
         ++ (with self'.packages; [
+          nh
           xcursor-pixel
           spicetify
           hyprland
@@ -61,14 +67,28 @@
 
       xdg.portal = {
         enable = true;
-        configPackages = [ inputs'.hyprland.packages.default ];
-        extraPortals = [
+
+        configPackages = [
+          inputs'.hyprland.packages.default
+          pkgs.xdg-desktop-portal-hyprland
           pkgs.xdg-desktop-portal-gtk
         ];
+
+        extraPortals = [
+          pkgs.xdg-desktop-portal-hyprland
+          pkgs.xdg-desktop-portal-gtk
+        ];
+
+        config.common.default = "*";
       };
 
       hjem.users.lili = {
         enable = true;
+        environment.sessionVariables = {
+          QT_STYLE_OVERRIDE = "kvantum";
+        };
+
+        xdg.config.files."kvantum".source = ../../../assets/kvantum;
         xdg.config.files."hypr".source = ../../../assets/hypr;
         xdg.config.files."fontconfig/config.d".text = ''
           <?xml version="1.0"?>
@@ -77,7 +97,6 @@
             <match t
             arget="font">
               <test name="family"><string>Fairfax</string></test>
-              <!-- 100 means monospace, 0 means proportional. We force it to 100! ♡ -->
               <edit name="spacing" mode="assign"><int>100</int></edit>
               <edit name="globaladvance" mode="assign"><bool>false</bool></edit>
             </match>
@@ -87,13 +106,14 @@
 
       programs.nixcord = {
         enable = true;
+        discord.phoenix.enable = true;
         user = "lili";
-        equibop.enable = true;
-        discord.equicord.enable = true;
+        discord.electron.enable = true;
 
         config.plugins =
           let
             basicPlugins = [
+              "messageLogger"
               "webRichPresence"
               "betterFolders"
               "betterGifPicker"
@@ -103,10 +123,8 @@
               "dontRoundMyTimestamps"
               "fakeNitro"
               "fixImagesQuality"
-              "fixYoutubeEmbeds"
               "gifPaste"
               "petpet"
-              "youtubeAdblock"
               "betterActivities"
               "gifMaker"
               "noNitroUpsell"
@@ -153,11 +171,20 @@
         enable = true;
         type = "fcitx5";
         fcitx5.addons = with pkgs; [
-          fcitx5-gtk 
+          fcitx5-gtk
           fcitx5-mozc
           kdePackages.fcitx5-chinese-addons
         ];
       };
+
+      programs.nix-ld.enable = true;
+      programs.nix-ld.libraries = with pkgs; [
+        fuse
+        icu
+      ];
+
+      programs.appimage.enable = true;
+      programs.appimage.binfmt = true;
 
       imports = [
         ./_hardware-configuration.nix
