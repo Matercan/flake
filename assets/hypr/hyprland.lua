@@ -14,6 +14,9 @@ end)
 hl.env("XCURSOR_THEME", "pixelfun3")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("GTK_THEME", "win98-gtk")
+hl.env("GTK_ICON_THEME", "win98-icons")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 
 hl.config({

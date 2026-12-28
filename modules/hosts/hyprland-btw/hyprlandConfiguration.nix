@@ -53,7 +53,9 @@
           nvim
           nvim-config
           kitty
-
+          win98-qt
+          win98-gtk
+          win98-icons
         ]);
 
       fonts.packages = with pkgs; [
@@ -64,7 +66,7 @@
         self'.packages.script12
         self'.packages.fairfax
         self'.packages.w95fa
-        self'.packages.win98-qt
+
       ];
 
       xdg.portal = {
@@ -87,8 +89,8 @@
       hjem.users.lili = {
         enable = true;
         environment.sessionVariables = {
-          GTK_THEME = self'.packages.win98-gtk;
-          GTK_ICON_THEME = self'.packages.win98-icons;
+          GTK_THEME = "win98-gtk";
+          GTK_ICON_THEME = "win98-icons";
           QT_QPA_PLATFORMTHEME = "qt6ct";
         };
 
